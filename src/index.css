@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 210 25% 97%;
+        --foreground: 210 20% 16%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 210 20% 16%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 210 20% 16%;
+
+        --primary: 174 40% 51%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 210 25% 93%;
+        --secondary-foreground: 210 20% 30%;
+
+        --muted: 210 20% 94%;
+        --muted-foreground: 210 12% 55%;
+
+        --accent: 35 85% 60%;
+        --accent-foreground: 35 90% 20%;
+
+        --destructive: 0 60% 55%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 210 20% 90%;
+        --input: 210 20% 90%;
+        --ring: 174 40% 51%;
+
+        --radius: 1rem;
+
+        --mint-start: 174 40% 51%;
+        --mint-end: 172 46% 63%;
+        --blue-start: 210 70% 63%;
+        --blue-end: 214 62% 57%;
+
+        --sidebar-background: 0 0% 98%;
+        --sidebar-foreground: 240 5.3% 26.1%;
+        --sidebar-primary: 240 5.9% 10%;
+        --sidebar-primary-foreground: 0 0% 98%;
+        --sidebar-accent: 240 4.8% 95.9%;
+        --sidebar-accent-foreground: 240 5.9% 10%;
+        --sidebar-border: 220 13% 91%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+}
+
+@layer utilities {
+    .gradient-mint {
+        background: linear-gradient(135deg, hsl(174 40% 51%), hsl(172 46% 63%));
+    }
+
+    .gradient-blue {
+        background: linear-gradient(135deg, hsl(210 70% 63%), hsl(214 62% 57%));
+    }
+
+    .gradient-mint-text {
+        background: linear-gradient(135deg, hsl(174 40% 51%), hsl(172 46% 63%));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .shadow-soft {
+        box-shadow: 0 2px 16px 0 hsl(210 20% 80% / 0.4);
+    }
+
+    .shadow-glow-mint {
+        box-shadow: 0 4px 24px 0 hsl(174 40% 51% / 0.3);
+    }
+
+    .safe-bottom {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+}
+
+@layer components {
+    .card-calm {
+        @apply bg-card rounded-2xl shadow-soft p-5;
+    }
+
+    .btn-mint {
+        @apply gradient-mint text-primary-foreground font-semibold rounded-2xl px-6 py-3 shadow-glow-mint transition-transform duration-200 active:scale-95;
+    }
+
+    .btn-outline-calm {
+        @apply bg-card border border-border text-foreground font-medium rounded-2xl px-5 py-2.5 transition-all duration-200 active:scale-95;
+    }
+
+    .chip {
+        @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200;
+    }
+
+    .chip-active {
+        @apply gradient-mint text-primary-foreground shadow-glow-mint;
+    }
+
+    .chip-inactive {
+        @apply bg-secondary text-secondary-foreground;
+    }
+
+    .tab-glow {
+        box-shadow: 0 -2px 12px 0 hsl(174 40% 51% / 0.25);
+    }
+}
